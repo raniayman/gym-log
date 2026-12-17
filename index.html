@@ -523,9 +523,11 @@ function dayCard(k){
     h('button',{type:'button',class:'btn primary',disabled:!ready,onclick:()=>startSession(k),text:ready?'Start '+p.name:'Loading…'}));
 }
 function exportBox(s){
-  if(s.copied==null)return h('div',{id:'exportbox'},h('p',{class:'sect',text:'Your sheet'}),h('p',{class:'mute',text:'Copying this workout\'s rows…'}));
-  if(s.copied)return h('div',{id:'exportbox'},h('p',{class:'sect',text:'Your sheet'}),h('p',{class:'mute',text:'Rows copied. Open your sheet and paste them under the last row.'}),h('p',{style:'margin-top:8px'},h('a',{href:SHEET_URL,target:'_blank',rel:'noopener',style:'color:var(--acc)',text:'Open your sheet'})));
-  return h('div',{id:'exportbox'},h('p',{class:'sect',text:'Your sheet'}),h('p',{class:'mute',text:'Copying was blocked on this device. Use a button to export.'}),exportBtns(s.session));
+  return h('div',{id:'exportbox'},
+    h('p',{class:'sect',text:'Your sheet'}),
+    h('p',{class:'mute',text:'Tap Copy rows, then paste them under the last row of your sheet.'}),
+    exportBtns(s.session),
+    h('p',{style:'margin-top:8px'},h('a',{href:SHEET_URL,target:'_blank',rel:'noopener',style:'color:var(--acc)',text:'Open your sheet'})));
 }
 function savedCard(s){
   return h('section',{class:'card saved '+(PLAN[s.day].cls||'a')},
@@ -700,10 +702,7 @@ function finishSession(finishedAt,noteText){
   }
   const s={id:`${finishedAt}-${draft.day}`,day:draft.day,startedAt:draft.startedAt,finishedAt,durMin:Math.max(1,Math.round((finishedAt-draft.startedAt)/60000)),sets:out,note:noteText||''};
   sessions.push(s);saveSession(s);
-  justSaved={day:s.day,nSets:n,durMin:s.durMin,vol,prs,session:s,copied:null};
-  const js=justSaved;
-  let cp;try{cp=navigator.clipboard.writeText(toTsv(sessionRows(s)))}catch(e){cp=Promise.reject(e)}
-  Promise.resolve(cp).then(()=>true,()=>false).then(ok=>{js.copied=ok;const b=document.getElementById('exportbox');if(b&&justSaved===js)b.replaceWith(exportBox(js))});
+  justSaved={day:s.day,nSets:n,durMin:s.durMin,vol,prs,session:s};
   draft=null;stopRest();draftNow();view='train';render();window.scrollTo(0,0);
 }
 
