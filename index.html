@@ -423,8 +423,7 @@ function backupCard(){
       for(const x of d.sessions)if(x&&x.id&&x.sets&&!have.has(x.id)){sessions.push(x);saveSession(x);n++}
       const haveB=new Set(bws.map(b=>b.id));
       for(const b of (d.bws||[]))if(b&&b.id&&!haveB.has(b.id)){bws.push(b);saveBw(b)}
-      importMsg=n?`Restored ${n} workout${n===1?'':'s'} from the backup.`:'Nothing new in that backup.';
-      render();
+      render();toast(n?`Restored ${n} workout${n===1?'':'s'} from the backup.`:'Nothing new in that backup.');
     }catch(e){msg.textContent='That is not a backup file from this app.'}
   });
   return h('section',{class:'card'},
@@ -538,7 +537,6 @@ function savedCard(s){
       h('div',{class:'stat'},h('b',{text:s.durMin}),h('span',{text:'Minutes'})),
       h('div',{class:'stat'},h('b',{text:fmtN(Math.round(s.vol))}),h('span',{text:'kg lifted'}))),
     s.prs.length?h('div',{},h('p',{class:'sect',text:'New personal bests'}),s.prs.map(n=>h('div',{class:'li'},h('span',{text:n}),h('span',{class:'pr',text:'PR'})))):h('p',{class:'mute',text:'Solid work. Check History any time.'}),
-    s.session?exportBox(s):null,
     h('button',{type:'button',class:'btn ghost',style:'margin-top:12px;width:100%',onclick:()=>{justSaved=null;render()},text:'Done'}));
 }
 
@@ -742,7 +740,6 @@ function renderProgress(){
   while((perWeek[weekStart(w.getTime())]||0)>=2){streak++;w.setDate(w.getDate()-7)}
   const vol=sessions.reduce((a,s)=>a+Object.keys(s.sets||{}).reduce((b,id)=>b+(EX[id]&&EX[id].carry?0:s.sets[id].reduce((c,x)=>c+(num(x.w)||0)*(num(x.r)||0),0)),0),0);
   const box=h('div',{class:'stack'});
-  box.append(importCard());
   box.append(h('div',{class:'tiles'},
     h('div',{class:'stat'},h('b',{text:sessions.length}),h('span',{text:'Workouts'})),
     h('div',{class:'stat'},h('b',{text:streak}),h('span',{text:'Week streak'})),
@@ -818,7 +815,7 @@ function renderHistory(){
       det.append(h('div',{class:'exl'},h('b',{text:e.n}),h('div',{text:ss.map(x=>e.carry?`${fmtN(x.w)} kg × ${fmtN(x.r)} m`:(x.w?`${fmtN(x.w)} kg × ${fmtN(x.r)}`:`${fmtN(x.r)} reps`)).join('   ')})));
     }
     if(s.note)det.append(h('p',{class:'mute',style:'font-size:14px;margin-bottom:8px',text:'Note: '+s.note}));
-    det.append(h('p',{class:'mute',style:'font-size:12px',text:'Finished '+dFmtLong(s.finishedAt)}),exportBtns(s));
+    det.append(h('p',{class:'mute',style:'font-size:12px',text:'Finished '+dFmtLong(s.finishedAt)}));
     const del=h('div',{class:'del'});
     const askBtn=h('button',{type:'button',class:'btn ghost',text:'Delete workout'});
     askBtn.addEventListener('click',()=>{
