@@ -493,7 +493,7 @@ function render(){
   if(view!=='train')main.append(syncNote());
 }
 function syncNote(){
-  const t=ctx.mode==='db'?'Saved to your account. Open this page on any device to see it.':ctx.mode==='local'?'Saved on this phone only. Back up from the Progress tab now and then.':'Loading your log…';
+  const t=ctx.mode==='db'?'Saved to your account. Open this page on any device to see it.':ctx.mode==='local'?'Saved on this phone only. Back up from the Progress tab now and then. Version 4.':'Loading your log…';
   return h('p',{class:'foot',text:t});
 }
 
@@ -832,7 +832,11 @@ function renderHistory(){
 
 /* ---------- Boot ---------- */
 init();
-if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+if('serviceWorker' in navigator){
+  const had=!!navigator.serviceWorker.controller;let rl=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});
+  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
+}
 })();
 </script>
 </body>
