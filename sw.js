@@ -1,4 +1,4 @@
-const V='gymlog-v4';
+const V='gymlog-v5';
 const ASSETS=['./','index.html','manifest.webmanifest','fonts.css','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png',
 'fonts/barlow-condensed-latin-500-normal.woff2','fonts/barlow-condensed-latin-600-normal.woff2','fonts/barlow-condensed-latin-700-normal.woff2',
 'fonts/barlow-latin-400-normal.woff2','fonts/barlow-latin-500-normal.woff2','fonts/barlow-latin-600-normal.woff2'];
